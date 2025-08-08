@@ -8,11 +8,8 @@ public class PointLoadDTO {
 
     private Long id;
 
-    @NotNull(message = "La magnitud de la carga es obligatoria")
     private Double magnitude;
 
-    @NotNull(message = "La posición de la carga es obligatoria")
-    @PositiveOrZero(message = "La posición debe ser un valor positivo o cero")
     private Double position;
     // --- CONSTRUCTORES, GETTERS Y SETTERS ---
 

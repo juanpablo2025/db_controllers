@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:4200")
@@ -51,6 +52,32 @@ public class BeamController {
             return ResponseEntity.notFound().build();
         }
     }
-    
-    // El método PUT para actualizar una viga sería similar
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<BeamDTO> updatePartial(
+            @PathVariable Long id,
+            @RequestBody BeamDTO beamDTO) {
+        BeamDTO updated = beamService.update(id, beamDTO);
+        return ResponseEntity.ok(updated);
+    }
+
+    @PatchMapping("/{id}/name")
+    public ResponseEntity<BeamDTO> updateProjectName(@PathVariable Long id, @RequestBody Map<String, String> body) {
+        String newName = body.get("projectName");
+        if (newName == null || newName.trim().isEmpty()) {
+            return ResponseEntity.badRequest().build();
+        }
+        BeamDTO updatedBeam = beamService.updateProjectName(id, newName.trim());
+        return ResponseEntity.ok(updatedBeam);
+    }
+
+    @PatchMapping("/{id}/status")
+    public ResponseEntity<BeamDTO> updateProjectStatus(@PathVariable Long id, @RequestBody Map<String, Boolean> body) {
+        Boolean newStatus = body.get("status");
+        if (newStatus == null) {
+            return ResponseEntity.badRequest().build();
+        }
+        BeamDTO updatedBeam = beamService.updateProjectStatus(id, newStatus);
+        return ResponseEntity.ok(updatedBeam);
+    }
 }

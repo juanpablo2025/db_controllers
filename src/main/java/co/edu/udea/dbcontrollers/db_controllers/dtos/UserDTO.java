@@ -54,10 +54,6 @@ public class UserDTO {
         return userPassword;
     }
 
-    public void setUserPassword(String userPassword) {
-        this.userPassword = userPassword;
-    }
-
     public String getUserEmail() {
         return userEmail;
     }

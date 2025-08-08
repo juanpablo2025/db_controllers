@@ -8,18 +8,12 @@ public class DistributedLoadDTO {
 
     private Long id;
 
-    @NotNull(message = "La magnitud inicial es obligatoria")
     private Double startMagnitude;
 
-    @NotNull(message = "La magnitud final es obligatoria")
     private Double endMagnitude;
 
-    @NotNull(message = "La posición inicial es obligatoria")
-    @PositiveOrZero(message = "La posición inicial debe ser un valor positivo o cero")
     private Double startPosition;
 
-    @NotNull(message = "La posición final es obligatoria")
-    @PositiveOrZero(message = "La posición final debe ser un valor positivo o cero")
     private Double endPosition;
     // Nota: La validación de que endPosition >= startPosition se haría en la capa de servicio
     // o con una anotación de validación a nivel de clase personalizada.

@@ -10,11 +10,8 @@ public class SupportDTO {
 
     private Long id;
 
-    @NotNull(message = "El tipo de apoyo es obligatorio")
     private SupportType type;
 
-    @NotNull(message = "La posición del apoyo es obligatoria")
-    @PositiveOrZero(message = "La posición debe ser un valor positivo o cero")
     private Double position;
     
     // --- CONSTRUCTORES, GETTERS Y SETTERS ---

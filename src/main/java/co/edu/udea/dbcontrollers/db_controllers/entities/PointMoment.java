@@ -11,14 +11,14 @@ public class PointMoment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "magnitude", nullable = false)
+    @Column(name = "magnitude")
     private Double magnitude;
 
-    @Column(name = "position", nullable = false)
+    @Column(name = "position")
     private Double position;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "beam_id", nullable = false)
+    @JoinColumn(name = "beam_id")
     private Beam beam;
 
     

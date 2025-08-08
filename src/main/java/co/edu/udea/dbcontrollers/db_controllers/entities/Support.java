@@ -14,15 +14,15 @@ public class Support {
 
     // Usa el Enum SupportType, almacenado como String en la BD.
     @Enumerated(EnumType.STRING)
-    @Column(name = "type", length = 10, nullable = false)
+    @Column(name = "type", length = 10)
     private SupportType type;
 
-    @Column(name = "position", nullable = false)
+    @Column(name = "position")
     private Double position;
 
     // Relación Many-to-One con Beam.
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "beam_id", nullable = false)
+    @JoinColumn(name = "beam_id")
     private Beam beam;
     
     // --- CONSTRUCTORES, GETTERS Y SETTERS ---

@@ -4,7 +4,8 @@ package co.edu.udea.dbcontrollers.db_controllers.dtos;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
+
+import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -14,21 +15,15 @@ import java.util.List;
 public class BeamDTO {
 
     private Long id;
-
+    private String projectName;
     private Boolean status;  // Estado (activo/inactivo)
 
-    private String lastDate; // Fecha de la última actualización
+    private LocalDateTime lastDate; // Fecha de la última actualización
 
-    @NotNull(message = "La longitud de la viga es obligatoria")
-    @Positive(message = "La longitud debe ser un valor positivo")
     private Double beamLength;
 
-    @NotNull(message = "El módulo de Young (E) es obligatorio")
-    @Positive(message = "El módulo de Young (E) debe ser un valor positivo")
     private Double E;
 
-    @NotNull(message = "El momento de inercia (I) es obligatorio")
-    @Positive(message = "El momento de inercia (I) debe ser un valor positivo")
     private Double I;
 
     // En las peticiones, este campo será obligatorio para asociar la viga a un usuario.
@@ -125,5 +120,27 @@ public class BeamDTO {
     public void setDistributedLoads(List<DistributedLoadDTO> distributedLoads) {
         this.distributedLoads = distributedLoads;
     }
-    
+
+    public Boolean getStatus() {
+        return status;
+    }
+
+    public void setStatus(Boolean status) {
+        this.status = status;
+    }
+
+    public LocalDateTime getLastDate() {
+        return lastDate;
+    }
+
+    public void setLastDate(LocalDateTime lastDate) {
+        this.lastDate = lastDate;
+    }
+
+    public String getProjectName() {
+        return projectName;
+    }
+    public void setProjectName(String projectName) {
+        this.projectName = projectName;
+    }
 }

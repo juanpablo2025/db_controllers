@@ -1,6 +1,6 @@
-package co.edu.udea.dbcontrollers.db_controllers.controllers;
+package co.edu.udea.dbcontrollers.db_controllers.dtos.request;
 
-public class LoginRequest {
+public class LoginRequestDTO {
     private String email;
     private String password;
 

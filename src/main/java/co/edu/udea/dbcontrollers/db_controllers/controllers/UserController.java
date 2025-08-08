@@ -1,8 +1,8 @@
 package co.edu.udea.dbcontrollers.db_controllers.controllers;
 
 import co.edu.udea.dbcontrollers.db_controllers.dtos.UserDTO;
+import co.edu.udea.dbcontrollers.db_controllers.dtos.request.LoginRequestDTO;
 import co.edu.udea.dbcontrollers.db_controllers.entities.User;
-import co.edu.udea.dbcontrollers.db_controllers.repositories.UserRepository;
 import co.edu.udea.dbcontrollers.db_controllers.services.UserService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,13 +22,20 @@ public class UserController {
 
     // 🔐 Login primero, para que no entre por /{id}
     @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody LoginRequest loginRequest) {
-        User user = userService.findByEmail(loginRequest.getEmail());
+    public ResponseEntity<?> login(@RequestBody LoginRequestDTO loginRequestDTO) {
+        User user = userService.findByEmail(loginRequestDTO.getEmail());
 
-        if (user != null && user.getUserPassword().equals(loginRequest.getPassword())) {
-            return ResponseEntity.ok("Login successful");
+        if (user != null && user.getUserPassword().equals(loginRequestDTO.getPassword())) {
+            UserDTO userDTO = new UserDTO();
+            userDTO.setId(user.getId());
+            userDTO.setUserName(user.getUserName());
+            userDTO.setUserEmail(user.getUserEmail());
+
+
+
+            return ResponseEntity.ok(userDTO);
         } else {
-            return ResponseEntity.status(401).body("Invalid email or password");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Credenciales inválidas");
         }
     }
 

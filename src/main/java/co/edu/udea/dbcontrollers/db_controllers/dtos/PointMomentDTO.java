@@ -8,11 +8,8 @@ public class PointMomentDTO {
 
     private Long id;
 
-    @NotNull(message = "La magnitud del momento es obligatoria")
     private Double magnitude;
 
-    @NotNull(message = "La posición del momento es obligatoria")
-    @PositiveOrZero(message = "La posición debe ser un valor positivo o cero")
     private Double position;
     
     // --- CONSTRUCTORES, GETTERS Y SETTERS ---

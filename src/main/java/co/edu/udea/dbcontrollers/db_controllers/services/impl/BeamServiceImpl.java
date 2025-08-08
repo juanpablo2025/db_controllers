@@ -112,6 +112,24 @@ public class BeamServiceImpl implements BeamService {
         beamRepository.deleteById(id);
     }
 
+    @Override
+    public BeamDTO updateProjectName(Long id, String trim) {
+        Beam existingBeam = beamRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Viga no encontrada con id: " + id));
+        existingBeam.setProjectName(trim);
+        Beam updatedBeam = beamRepository.save(existingBeam);
+        return convertToDTO(updatedBeam);
+    }
+
+    @Override
+    public BeamDTO updateProjectStatus(Long id, Boolean newStatus) {
+        Beam existingBeam = beamRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Viga no encontrada con id: " + id));
+        existingBeam.setStatus(newStatus);
+        Beam updatedBeam = beamRepository.save(existingBeam);
+        return convertToDTO(updatedBeam);
+    }
+
 
     // --- MÉTODOS DE CONVERSIÓN ANIDADOS ---
 
@@ -125,6 +143,10 @@ public class BeamServiceImpl implements BeamService {
         beam.setBeamLength(dto.getBeamLength());
         beam.setE(dto.getE());
         beam.setI(dto.getI());
+        beam.setProjectName(dto.getProjectName());
+        beam.setStatus(dto.getStatus());
+        beam.setLastDate(dto.getLastDate());
+
 
         // Convertir y añadir cada componente, estableciendo la referencia bidireccional.
         if (dto.getSupports() != null) {
@@ -162,6 +184,9 @@ public class BeamServiceImpl implements BeamService {
         dto.setE(beam.getE());
         dto.setI(beam.getI());
         dto.setUserId(beam.getUser().getId());
+        dto.setStatus(beam.getStatus());
+        dto.setLastDate(beam.getLastDate());
+        dto.setProjectName(beam.getProjectName());
 
         dto.setSupports(beam.getSupports().stream().map(this::convertSupportToDTO).collect(Collectors.toList()));
         dto.setPointLoads(beam.getPointLoads().stream().map(this::convertPointLoadToDTO).collect(Collectors.toList()));

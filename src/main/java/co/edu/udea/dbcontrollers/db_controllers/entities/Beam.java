@@ -14,18 +14,20 @@ public class Beam {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
+    @Column(name = "project_name", nullable = false)
+    private String projectName; // Nombre del proyecto asociado a la viga
+    @Column(name = "status", nullable = false)
     private Boolean status;  // Estado (activo/inactivo)
-
+    @Column(name = "last_date", nullable = false)
     private LocalDateTime lastDate;  // Fecha de la última actualización
 
     @Column(name = "beam_length", nullable = false)
     private Double beamLength;
 
-    @Column(name = "E", nullable = false) // Módulo de Young
+    @Column(name = "E", nullable = true) // Módulo de Young
     private Double E;
 
-    @Column(name = "I", nullable = false) // Momento de Inercia
+    @Column(name = "I", nullable = true) // Momento de Inercia
     private Double I;
 
     // --- RELACIONES ---
@@ -126,10 +128,27 @@ public class Beam {
         this.distributedLoads = distributedLoads;
     }
 
-    
-    
+    public Boolean getStatus() {
+        return status;
+    }
 
+    public void setStatus(Boolean status) {
+        this.status = status;
+    }
 
+    public LocalDateTime getLastDate() {
+        return lastDate;
+    }
 
-    
+    public void setLastDate(LocalDateTime lastDate) {
+        this.lastDate = lastDate;
+    }
+
+    public String getProjectName() {
+        return projectName;
+    }
+
+    public void setProjectName(String projectName) {
+        this.projectName = projectName;
+    }
 }

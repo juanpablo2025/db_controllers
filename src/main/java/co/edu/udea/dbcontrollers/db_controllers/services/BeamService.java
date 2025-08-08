@@ -56,4 +56,7 @@ public interface BeamService {
      */
     void deleteById(Long id);
 
+    BeamDTO updateProjectName(Long id, String trim);
+
+    BeamDTO updateProjectStatus(Long id, Boolean newStatus);
 }
